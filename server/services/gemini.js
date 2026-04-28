@@ -72,7 +72,7 @@ function mockSurveyAnalysis() {
     priority_score: Math.floor(Math.random() * 40) + 60,
     category: "Healthcare",
     urgency: "high",
-    summary: "Verified Healthcare support request for Pune sector.",
+    summary: "AI-Analyzed requirement: Urgent medical assistance and supply coordination required for local clinic.",
     tags: ["verified", "urgent", "health"]
   };
 }
@@ -82,7 +82,7 @@ function mockVolunteerMatch(vols, n) {
   return vols.slice(0, n).map(v => ({
     name: v.name,
     score: Math.floor(Math.random() * 20) + 80,
-    reason: `AI Verified Match: ${v.name} possesses the exact required skills for this task.`
+    reason: "Gemini Match: Skill-verified for healthcare support with proximity to Dhankawadi sector."
   }));
 }
 
