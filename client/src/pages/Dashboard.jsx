@@ -116,19 +116,19 @@ export default function Dashboard() {
             </div>
             
             {/* Heatpoints - Re-aligned for the new accurate India Map, clustering around Maharashtra/Pune */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden z-50">
-              {/* Critical - Pune Area */}
-              <motion.div animate={{ scale: [1, 2, 1], opacity: [0.8, 0, 0.8] }} transition={{ repeat: Infinity, duration: 2 }} className="absolute top-[60%] left-[25%] w-3 h-3 bg-[#E11D48] rounded-full shadow-[0_0_15px_#E11D48] z-50"></motion.div>
+            <div className="absolute inset-0 pointer-events-none overflow-visible z-50">
+              {/* Critical - Pune Area (Primary Cluster) */}
+              <motion.div animate={{ scale: [1, 2, 1], opacity: [0.8, 0, 0.8] }} transition={{ repeat: Infinity, duration: 2 }} className="absolute top-[65%] left-[35%] w-3 h-3 bg-[#E11D48] rounded-full shadow-[0_0_15px_#E11D48] z-50"></motion.div>
               
-              {/* Critical - Dhankawadi Area */}
-              <motion.div animate={{ scale: [1, 2, 1], opacity: [0.8, 0, 0.8] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0.5 }} className="absolute top-[61%] left-[26%] w-3 h-3 bg-[#E11D48] rounded-full shadow-[0_0_15px_#E11D48] z-50"></motion.div>
+              {/* Critical - Dhankawadi Area (Primary Cluster offset) */}
+              <motion.div animate={{ scale: [1, 2, 1], opacity: [0.8, 0, 0.8] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0.5 }} className="absolute top-[66%] left-[34%] w-3 h-3 bg-[#E11D48] rounded-full shadow-[0_0_15px_#E11D48] z-50"></motion.div>
               
-              {/* High/Medium - Hinjewadi Area */}
-              <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.8, 0.2, 0.8] }} transition={{ repeat: Infinity, duration: 3, delay: 1 }} className="absolute top-[59%] left-[24%] w-3 h-3 bg-[#F59E0B] rounded-full shadow-[0_0_15px_#F59E0B] z-50"></motion.div>
+              {/* High/Medium - Northern (Secondary) */}
+              <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.8, 0.2, 0.8] }} transition={{ repeat: Infinity, duration: 3, delay: 1 }} className="absolute top-[58%] left-[38%] w-3 h-3 bg-[#F59E0B] rounded-full shadow-[0_0_15px_#F59E0B] z-50"></motion.div>
               
-              {/* Resolved - Viman Nagar & Central */}
-              <div className="absolute top-[58%] left-[27%] w-2.5 h-2.5 bg-[#10B981] rounded-full shadow-[0_0_10px_#10B981] z-50"></div>
-              <div className="absolute top-[63%] left-[26%] w-2.5 h-2.5 bg-[#10B981] rounded-full shadow-[0_0_10px_#10B981] z-50"></div>
+              {/* Resolved - Southern (Secondary) */}
+              <div className="absolute top-[75%] left-[42%] w-2.5 h-2.5 bg-[#10B981] rounded-full shadow-[0_0_10px_#10B981] z-50"></div>
+              <div className="absolute top-[76%] left-[43%] w-2.5 h-2.5 bg-[#10B981] rounded-full shadow-[0_0_10px_#10B981] z-50"></div>
             </div>
 
             {/* Glassmorphic Legend */}
