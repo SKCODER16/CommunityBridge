@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { submitSurvey, fetchSurveys } from '../api';
+import api from '../api';
 import { FileUp, CheckCircle, Clock, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -17,7 +17,7 @@ export default function SurveysPage() {
   });
 
   const loadSurveys = () => {
-    fetchSurveys().then(res => setSurveys(res.data)).catch(console.error);
+    api.get('/surveys').then(res => setSurveys(res.data)).catch(console.error);
   };
 
   useEffect(() => { loadSurveys(); }, []);
@@ -43,7 +43,7 @@ export default function SurveysPage() {
     if (customFileState) data.append('image', customFileState);
 
     try {
-      const res = await submitSurvey(data);
+      const res = await api.post('/surveys', data, { headers: { 'Content-Type': 'multipart/form-data' } });
       setFormData({ org: '', area: '', people_affected: '', description: '' });
       setCustomFileState(null);
       setSubmitSuccess(res.data.summary);

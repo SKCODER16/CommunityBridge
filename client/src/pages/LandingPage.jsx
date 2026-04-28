@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Files, Activity, Users } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { fetchDashboardStats } from '../api';
+import api from '../api';
 import { motion } from 'framer-motion';
 
 export default function LandingPage() {
   const [stats, setStats] = useState({ totalReports: 0, activeVolunteers: 0 });
 
   useEffect(() => {
-    fetchDashboardStats().then(res => {
+    api.get('/stats').then(res => {
       setStats({
         totalReports: res?.data?.statCards?.totalReports || 0,
         activeVolunteers: res?.data?.statCards?.activeVolunteers || 0

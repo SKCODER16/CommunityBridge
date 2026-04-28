@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { fetchVolunteers, addVolunteer } from '../api';
+import api from '../api';
 import { Search, UserPlus, HeartHandshake, Loader2, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -15,7 +15,7 @@ export default function VolunteersPage() {
   });
 
   const loadVolunteers = () => {
-    fetchVolunteers().then(res => setVolunteers(res.data)).catch(console.error);
+    api.get('/volunteers').then(res => setVolunteers(res.data)).catch(console.error);
   };
 
   useEffect(() => { loadVolunteers(); }, []);
@@ -24,7 +24,7 @@ export default function VolunteersPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      await addVolunteer(formData);
+      await api.post('/volunteers', formData);
       setFormData({ name: '', area: '', skills: '', hours_per_week: '', languages: '', transport: 'None' });
       loadVolunteers();
       setAdded(true);

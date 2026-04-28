@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import StatCard from '../components/StatCard';
 import NeedItem from '../components/NeedItem';
-import { fetchDashboardStats, fetchSurveys } from '../api';
+import api from '../api';
 import { AlertCircle, Map } from 'lucide-react';
 import { motion } from 'framer-motion';
 import IndiaMap from '../components/IndiaMap';
@@ -13,7 +13,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.all([fetchDashboardStats(), fetchSurveys()])
+    Promise.all([api.get('/stats'), api.get('/surveys')])
       .then(([statsRes, surveysRes]) => {
         setStats(statsRes.data);
         const sorted = (surveysRes.data || []).sort((a,b) => (b?.priority_score || 0) - (a?.priority_score || 0)).slice(0, 5);

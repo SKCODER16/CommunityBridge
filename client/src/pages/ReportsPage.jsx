@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { fetchDashboardStats } from '../api';
+import api from '../api';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import StatCard from '../components/StatCard';
 import { motion } from 'framer-motion';
@@ -8,7 +8,7 @@ export default function ReportsPage() {
   const [stats, setStats] = useState(null);
 
   useEffect(() => {
-    fetchDashboardStats().then(res => setStats(res.data)).catch(console.error);
+    api.get('/surveys').then(res => setStats(res.data)).catch(console.error);
   }, []);
 
   if (!stats) return <div className="text-center py-20 text-slate-500 dark:text-slate-400">Loading metrics...</div>;

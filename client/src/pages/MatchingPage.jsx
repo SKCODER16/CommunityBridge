@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { fetchSurveys, runMatch } from '../api';
+import api from '../api';
 import { Sparkles, Target, CheckCircle, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -12,7 +12,7 @@ export default function MatchingPage() {
   const [assigned, setAssigned] = useState({});
 
   useEffect(() => {
-    fetchSurveys().then(res => setSurveys(res.data.filter(s => s.status !== 'resolved'))).catch(console.error);
+    api.get('/surveys').then(res => setSurveys(res.data.filter(s => s.status !== 'resolved'))).catch(console.error);
   }, []);
 
   const handleMatch = async () => {
@@ -21,7 +21,7 @@ export default function MatchingPage() {
     setMatches(null);
     setAssigned({});
     try {
-      const res = await runMatch(selectedSurvey, volNeeded);
+      const res = await api.post('/match', { survey_id: selectedSurvey, volunteers_needed: volNeeded });
       setMatches(res.data.results);
     } catch (err) {
       console.error(err);
