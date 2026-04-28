@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-ink: #0F172A;
+  --color-teal: #6366f1;
+  --color-accent: #e94560;
+  --color-gold: #f5a623;
+  --color-green: #10B981;
+  --color-light: #F8FAFC;
+  --font-serif: "DM Serif Display", serif;
+  --font-sans: "DM Sans", sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F0F9FF; /* Sky-50ish */
+  color: #0F172A;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dark body {
+  background-color: #0F172A;
+  color: var(--color-light);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+/* Base resets or globals */
+* {
+  box-sizing: border-box;
+}
+
+@layer utilities {
+  .glow-accent {
+    box-shadow: 0 0 20px -5px var(--color-accent);
+  }
+  .glow-teal {
+    box-shadow: 0 0 20px -5px var(--color-teal);
+  }
+  .glow-gold {
+    box-shadow: 0 0 20px -5px var(--color-gold);
+  }
+  .glow-green {
+    box-shadow: 0 0 20px -5px var(--color-green);
+  }
+}
+
+/* Priority Dots Continuous Pulse */
+@keyframes pulse-dot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.8;
+  }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s infinite ease-in-out;
+}
+
+/* Marching Ants Border for Dropzone */
+@keyframes marching-ants {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.marching-ants-border {
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='12' ry='12' stroke='%23cbd5e1' stroke-width='4' stroke-dasharray='10%2c 10' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+  border-radius: 12px;
+}
+.marching-ants-border:hover {
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='12' ry='12' stroke='%2327ae60' stroke-width='4' stroke-dasharray='10%2c 10' stroke-dashoffset='0' stroke-linecap='square'%3e%3canimate attributeName='stroke-dashoffset' values='20;0' dur='1s' repeatCount='indefinite'/%3e%3c/rect%3e%3c/svg%3e");
+}
+
+/* Subtle Shimmer for bars/buttons */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.shimmer-effect {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-effect::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: shimmer 2s infinite;
+}
+
+/* Background Particle System via pure CSS */
+.particle-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+  background-color: #F8FAFC; /* Slate-50 */
+  background-image: 
+    radial-gradient(circle at 15% 50%, #E0F2FE, transparent 50%),
+    radial-gradient(circle at 85% 30%, #E0F2FE, transparent 50%);
+  opacity: 1;
+  transition: background-color 0.3s;
+}
+
+.dark .particle-bg {
+  background-color: #0F172A;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(30, 41, 59, 1), transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(30, 41, 59, 1), transparent 50%);
+}
