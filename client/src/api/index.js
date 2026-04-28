@@ -1,10 +1,12 @@
 import axios from 'axios';
 
+const API_BASE = 'https://communitybridge.onrender.com/api';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: API_BASE,
 });
 
-export const fetchDashboardStats = () => api.get('/dashboard/stats');
+export const fetchDashboardStats = () => api.get('/stats');
 export const fetchSurveys = () => api.get('/surveys');
 export const submitSurvey = (data) => api.post('/surveys', data, {
   headers: { 'Content-Type': 'multipart/form-data' }

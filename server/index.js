@@ -22,7 +22,7 @@ const statsRoutes = require('./routes/stats');
 app.use('/api/surveys', surveyRoutes);
 app.use('/api/volunteers', volunteerRoutes);
 app.use('/api/match', matchRoutes);
-app.use('/api/dashboard/stats', statsRoutes);
+app.use('/api/stats', statsRoutes);
 
 app.get('/', (req, res) => {
   res.send('CommunityBridge API is running');
